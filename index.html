@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round" data-ground="sage" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-tLacyvDXM7iOBdrKicHZHGDOpIjXw5dTwO25l/lTFaI=' 'sha256-1bYHHe3SE5ji7T/2HhIPPaOd3hoICy83QpaTDL+iRYk=' 'sha256-PMB5PYfIjs4mPB8UXpvoCCq6r2fG/oPqSa1QHj3NUws=' blob: 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>PitchTap: Free Pitch Shifter &amp; Key Changer for Mac</title>
+<meta name="description" content="Change the pitch of any song on your Mac, live, without changing the tempo. Free, open-source menu-bar app for Spotify, Apple Music, YouTube and more.">
+<link rel="canonical" href="https://gkudva96.github.io/pitchtap/">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14173a" media="(prefers-color-scheme: dark)">
+<meta name="google-site-verification" content="WVuoLJjO2rxR-uW3A3D1odLWdgeCQgdozu0dflA138Q">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PitchTap">
+<meta property="og:title" content="PitchTap: Free Pitch Shifter &amp; Key Changer for Mac">
+<meta property="og:description" content="Change the pitch of any song on your Mac, live, without changing the tempo. Free and open source.">
+<meta property="og:url" content="https://gkudva96.github.io/pitchtap/">
+<meta property="og:image" content="https://gkudva96.github.io/pitchtap/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="PitchTap logo and tagline">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PitchTap",
+  "description": "Free, open-source Mac menu-bar app that changes the pitch of any app's audio, or all system audio, live, without changing the tempo.",
+  "url": "https://gkudva96.github.io/pitchtap/",
+  "image": "https://gkudva96.github.io/pitchtap/logo.png",
+  "screenshot": "https://gkudva96.github.io/pitchtap/menu.png",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "macOS 14.4 or later (Apple silicon)",
+  "downloadUrl": "https://github.com/gkudva96/pitchtap/releases/latest/download/PitchTap.zip",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "gkudva96", "url": "https://github.com/gkudva96" },
+  "codeRepository": "https://github.com/gkudva96/pitchtap"
+}
+</script>
+
+<!-- fonts are self-hosted (fonts/fonts.css), so a visit sends nothing to Google -->
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site-a5f48ec112.css">
+<style>
+:root {
+  color-scheme: light dark;
+  --p-bg: #f6f5f1; --p-surface: #e9e9e7; --p-ink: #14173a; --p-muted: #60647c;
+  --p-accent: #262966; --p-accent-ink: #f6f5f1; --p-action: #262966; --p-action-ink: #f6f5f1;
+  --p-inv-bg: #14173a; --p-inv-surface: #202446; --p-inv-ink: #f6f5f1; --p-inv-muted: #9699a8;
+  --p-inv-accent: #f6f5f1; --p-inv-accent-ink: #14173a; --p-inv-action: #f6f5f1; --p-inv-action-ink: #14173a;
+  --font-display: "Outfit", "Outfit Fallback", system-ui, sans-serif;
+  --font-text: "Outfit", "Outfit Fallback", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+/* the evening grade, chosen once on load from the system setting: the page takes the palette's inverse set */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --p-bg: #14173a; --p-surface: #202446; --p-ink: #f6f5f1; --p-muted: #a9abbb;
+    --p-accent: #f5a84d; --p-accent-ink: #14173a; --p-action: #f5a84d; --p-action-ink: #14173a;
+  }
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js" fetchpriority="low">
+<link rel="modulepreload" href="assets/moments/lib.js" fetchpriority="low">
+<link rel="modulepreload" href="assets/moments/liquid-type/moment.js" fetchpriority="low">
+
+<!-- page CSS: only what sits inside a visual (the PitchTap menu, drawn as live HTML), one --p-h per card group, and the clap -->
+<style>
+  .nav__logo img { width: 28px; height: 28px; }
+  .nav__list { display: contents; } /* the list only adds semantics: the kit lays out .nav__item as before */
+  /* the fallback font takes Outfit's x-height (OS/2 sxHeight 460 / 1000) while the web font loads */
+  .footer__legal a { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* --- the PitchTap menu, as the app draws it (macOS dark material) --- */
+  .pt { --pt-bg: #1d1f2b; --pt-card: rgb(255 255 255 / .06); --pt-line: rgb(255 255 255 / .08); --pt-ink: #f2f2f5; --pt-muted: #b6b9c6; --pt-blue: #2563eb;
+        color-scheme: dark;
+        background: var(--pt-bg); color: var(--pt-ink); border-radius: 18px; padding: 18px; font: 400 .875rem/1.35 var(--font-text);
+        box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 30px 70px -30px rgb(0 0 0 / .7); text-align: start; }
+  .pt :is(button, a):focus-visible { outline: 2px solid #fff; outline-offset: 2px; } /* the page's navy ring is 1.04:1 on the dark card */
+  .pt__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .pt__name { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 1rem; }
+  .pt__name img { width: 22px; height: 22px; }
+  .pt__switch { width: 46px; height: 26px; border-radius: 99px; background: var(--pt-blue); position: relative; flex: none; }
+  .pt__switch::after { content: ""; position: absolute; right: 3px; top: 3px; width: 28px; height: 20px; border-radius: 99px; background: #e6ebff; }
+  .pt__status { display: flex; align-items: center; gap: 7px; margin: 6px 0 12px; color: var(--pt-muted); font-size: .8125rem; }
+  .pt__status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #34c759; flex: none; }
+  .pt__card { background: var(--pt-card); border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
+  .pt__label { color: var(--pt-muted); font-size: .8125rem; font-weight: 500; margin: 0 0 8px; display: flex; justify-content: space-between; }
+  .pt__pick { display: inline-flex; align-items: center; gap: 10px; background: rgb(255 255 255 / .08); border-radius: 8px; padding: 6px 12px; font-size: .9375rem; }
+  .pt__pick img { width: 22px; height: 22px; }
+  .pt__key { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; }
+  .pt__step { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .09); color: var(--pt-ink); font: 400 1.5rem/1 var(--font-text); display: grid; place-items: center; padding: 0; }
+  button.pt__step { cursor: pointer; }
+  button.pt__step:hover { background: rgb(255 255 255 / .16); }
+  .pt__num { font: 500 2.125rem/1 var(--font-text); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .pt__desc { color: var(--pt-muted); font-size: .8125rem; text-align: center; margin: 6px 0 10px; min-height: 1.125rem; }
+  .pt__track { height: 6px; border-radius: 99px; background: rgb(255 255 255 / .1); position: relative; margin: 0 4px 14px; }
+  .pt__track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: var(--pt-blue); width: var(--pt-fill, 41.6%); }
+  .pt__track b { position: absolute; top: 50%; left: var(--pt-fill, 41.6%); width: 26px; height: 18px; margin: -9px 0 0 -13px; border-radius: 99px; background: #e9e9ee; }
+  .pt__ab { display: flex; justify-content: center; }
+  fieldset.pt__ab { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+  .pt__ab span, .pt__ab label { position: relative; border: 0; font: 400 .875rem/1 var(--font-text); padding: 6px 12px; color: var(--pt-ink); background: rgb(255 255 255 / .08); }
+  .pt__ab input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .pt__ab label:focus-within { outline: 2px solid #fff; outline-offset: 1px; z-index: 1; }
+  .pt__ab > :is(span, label):first-of-type { border-radius: 8px 0 0 8px; } .pt__ab > :is(span, label):last-of-type { border-radius: 0 8px 8px 0; }
+  .pt__ab .is-on { background: var(--pt-blue); }
+  .pt__ab label:has(:checked) { box-shadow: inset 0 0 0 2px #fff; } /* the chosen side is marked by more than its blue (2.08:1) */
+  .pt__ab label { cursor: pointer; }
+  .pt__play { display: inline-flex; align-items: center; gap: 7px; min-height: 1.875rem; padding: 0 12px; border: 0; border-radius: 99px; background: var(--pt-blue); color: #fff; font: 500 .8125rem/1 var(--font-text); cursor: pointer; flex: none; }
+  .pt__play:hover { filter: brightness(1.1); }
+  .pt__play:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .pt__play[aria-busy="true"] { opacity: .7; cursor: progress; }
+  .pt__play[aria-disabled="true"] { background: rgb(255 255 255 / .08); color: var(--pt-muted); cursor: default; filter: none; }
+  .pt__play-ic { flex: none; width: 0; height: 0; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent currentColor; }
+  .pt__play[data-state="playing"] .pt__play-ic { width: 8px; height: 10px; border: 0; border-inline: 3px solid; }
+  .demo-credit { margin: var(--s-3) 0 0; font-size: .8125rem; color: var(--muted); text-align: start; flex: none; }
+  .demo-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .pt__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .pt__row small { color: var(--pt-muted); font-size: .8125rem; }
+
+  /* the hero: the Mac's menu bar runs across the frame and is cut by its right edge; the menu hangs under PitchTap's item */
+  .hero__art[data-fx] { --calm-k: 0%; }
+  .pt-bar { left: 0; top: var(--s-7); width: calc(100% + var(--ly-cut)); height: 34px; display: flex; align-items: center; gap: 18px; padding: 0 var(--ly-cut-room) 0 var(--s-6);
+            background: rgb(20 22 34 / .55); color: #fff; font: 500 .875rem/1 var(--font-text); }
+  .pt-bar__item { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; background: rgb(0 0 0 / .3); } /* dark pill: white "−2" stays >= 4.5:1 */
+  .pt-bar__item img { width: 16px; height: 16px; }
+  .pt-bar__glyph { width: 16px; height: 12px; border: 1.6px solid rgb(255 255 255 / .85); border-radius: 3px; opacity: .8; }
+  .hero__art > .pt { left: var(--s-8); top: calc(var(--s-7) + 46px); width: 340px; }
+  .hero__art > .ly-piece--note { left: auto; right: var(--s-6); bottom: var(--s-6); width: 272px; z-index: 2; }
+  .pt-note { background: #fff; color: #16181a; border-radius: 12px; padding: 14px 16px; font: 400 .875rem/1.4 var(--font-text); box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 20px 40px -20px rgb(0 0 0 / .45); }
+  .pt-note h3 { margin: 0 0 4px; font: 500 .9375rem/1.3 var(--font-text); letter-spacing: 0; display: flex; justify-content: space-between; align-items: center; }
+  .pt-note__chip { display: inline-flex; align-items: center; gap: 5px; min-height: 1.375rem; padding: 0 8px; border-radius: 99px; font-size: .8125rem; font-weight: 500; background: #e7f4ec; color: #17673f; }
+  .pt-note__chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .pt-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: .8125rem; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .06); }
+  .pt-note__line:first-of-type { border-top: 0; }
+  .pt-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #e7f4ec; color: #17673f; font-style: normal; font-size: .75rem; }
+  .pt-note__line b { font-weight: 500; color: #16181a; }
+  .hero__proof { font-size: var(--t-small); color: var(--muted); margin-top: var(--s-5); }
+  .award { margin-top: var(--s-7); }
+  .award a { display: inline-block; border-radius: 10px; translate: 0 0; transition: translate .2s; }
+  @media (prefers-reduced-motion: no-preference) { .award a:hover { translate: 0 -2px; } }
+  .award img { display: block; height: 56px; width: auto; }
+  @media (width >= 64em) { .award img { height: 64px; } }
+  .listed { margin-top: var(--s-5); }
+  .listed .t-label { color: var(--muted); margin: 0 0 var(--s-3); }
+  .listed__row { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .listed__row img { display: block; height: 40px; width: auto; }
+  @media (width >= 64em) { .listed__row img { height: 44px; } }
+  @media (width < 64em) { .hero__art > .pt { left: var(--s-6); } }
+  @media (width < 40em) { .hero__art > .pt { left: var(--s-4); top: calc(var(--s-6) + 46px); width: 300px; } .pt-bar { padding-inline-start: var(--s-4); } .listed { display: none; } .award { margin-top: var(--s-5); } }
+
+  /* the app frame: the source list beside the open menu, both live */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: auto; } /* scrolls rather than cuts off controls at large text sizes */
+  .app > .app__pane + .app__pane { border-inline-start: 1px solid var(--u-line); }
+  .app > .app__pane--list::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  .src { border: 0; margin: 0; min-inline-size: 0; padding: var(--s-3); }
+  .src__bar { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-4) var(--s-5); border-bottom: 1px solid var(--u-line); font: 500 .875rem/1 var(--font-text); color: var(--u-muted, #6b6f7b); }
+  .src__bar .ui-dots { margin-inline-end: var(--s-2); }
+  .src label { position: relative; width: 100%; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: var(--s-3); padding: 10px var(--s-3); border-radius: 10px; color: inherit; font: 400 .9375rem/1.3 var(--font-text); text-align: start; cursor: pointer; min-height: 56px; }
+  .src label:hover { background: color-mix(in oklab, var(--u-ink, #16181a) 5%, transparent); }
+  .src label:has(:checked) { background: color-mix(in oklab, var(--p-action) 10%, transparent); }
+  .src label:has(:focus-visible) { outline: 2px solid var(--action); outline-offset: 2px; }
+  .src b { display: block; font-weight: 500; }
+  .src small { color: var(--u-muted, #6b6f7b); font-size: .8125rem; }
+  .src label:has(:checked) small { color: var(--u-ink, #16181a); } /* muted on the tint is 4.44:1 */
+  .src__ic { width: 36px; height: 36px; border-radius: 9px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); display: grid; place-items: center; }
+  .src__ic img { width: 24px; height: 24px; }
+  .src__ic--all { background: #262966; color: #fff; font-size: 1.0625rem; box-shadow: none; }
+  .src__tick { color: var(--p-action); font-weight: 600; visibility: hidden; }
+  .src label:has(:checked) .src__tick { visibility: visible; }
+  .app__pane--open { display: grid; place-items: start center; padding: var(--s-7) var(--s-5); background: color-mix(in oklab, var(--ground-bg) 70%, var(--u-bg)); }
+  .app__pane--open .pt { width: min(100%, 380px); }
+  @media (width < 64em) { main > :is(section, .section) > .wrap > .app.fill { flex: none; } .app__pane--open { block-size: 25rem; } } /* phones and tablets: the demo keeps its own height and the section grows (the flex fill left it 0px at 320px and cut its controls on tablets) */
+  @media (width >= 64em) { main > :is(section, .section) > .wrap > .app.fill { min-height: 24rem; } } /* short windows: the demo keeps room for all five rows and the player; the section grows instead of the panes scrolling */
+  @media (64em <= width < 80em) { .src { padding: var(--s-2); } .src label { padding-block: 7px; min-height: 44px; } .app__pane--open { padding-block-end: 0; } main > :is(section, .section) > .wrap > .app.fill { min-height: 22rem; } } /* the card is shortest here: both panes fit without a scrollbar */
+  /* the card never crops: when the window is short it drops its least important parts (full card ~524px, without hint ~441, without tuning ~364) */
+  .app__pane--open { container: ptpane / size; }
+  @container ptpane (height <= 34.0625rem) { .pt__hint { display: none; } }
+  @container ptpane (height <= 28.4375rem) { .pt__extra { display: none; } }
+  @container ptpane (height <= 23.625rem) { .pt__card:has(.pt__pick) { display: none; } }
+  .pt__hint { margin-top: 10px; background: rgb(255 255 255 / .06); border-radius: 10px; padding: 10px 12px; font-size: .8125rem; color: var(--pt-muted); min-height: 3.375rem; }
+  .btn__star { width: 1.05em; height: 1.05em; fill: currentColor; margin-inline-end: -2px; flex: none; }
+  /* Star on GitHub: the tonal secondary button needs an ink outline to stand off the ground (50%: 3.29:1 light, 4.82:1 dark) */
+  html[data-buttons] .btn.btn--secondary { border-color: color-mix(in oklab, var(--ink) 50%, transparent); }
+  html[data-buttons] .btn.btn--secondary:hover { border-color: color-mix(in oklab, var(--ink) 70%, transparent); }
+  .pt__hint:empty { visibility: hidden; } /* no hint at the original key: keep the space (no jump), hide the empty box */
+  @media (64em <= width < 80em) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (width < 64em) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list::after { display: none; }
+    .src { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+    .src label { flex: 1 1 0; min-width: 0; grid-template-columns: 36px minmax(0, 1fr); min-height: 52px; padding: 8px; }
+    .src label:has(:checked) { box-shadow: inset 0 0 0 2px var(--p-action); } /* the tick is hidden here, so a ring marks the choice */
+    .src small, .src__tick { display: none; }
+    .app > .app__pane + .app__pane { border-inline-start: 0; border-top: 1px solid var(--u-line); }
+    .pt__extra { display: none; }
+  }
+  @media (width < 40em) {
+    .src__bar { display: none; }
+    .src label { grid-template-columns: 1fr; justify-items: center; min-height: 52px; }
+    .src b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .app__pane--open { padding: var(--s-4); }
+  }
+
+  /* setup cards: one panel height for the group */
+  #install .panel { --p-h: 300px; }
+  #install .panel img.shot { position: absolute; left: 50%; top: var(--s-6); width: 260px; height: auto; margin-left: -130px; border-radius: 14px; box-shadow: 0 20px 40px -20px rgb(0 0 0 / .4); }
+  #install .stage .pt { width: min(300px, 100%); }
+  @media (width < 40em) { #install .panel { --p-h: 200px; } }
+
+  /* the clap (the look of applause-button.com, counted by our own counter) */
+  #like .section-head { max-width: none; }
+  #like .mo-lt__type { font-size: clamp(4.2rem, 1rem + 10.4vw, 10.5rem); line-height: .96; letter-spacing: var(--display-tracking-xl); margin: 0; }
+  .like-lead { margin: 0; max-width: 46ch; }
+  .like-tip { margin-top: var(--s-8); max-width: 46ch; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
+  .like-tip p { margin: 0; }
+  .inline-link { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--ink) 50%, transparent); text-underline-offset: 4px; }
+  .inline-link:hover { text-decoration-color: currentColor; }
+  @media (width < 40em) { .like-tip { max-width: none; align-items: stretch; } }
+  #like > .like-layout { justify-content: center; } /* tablet/phone: centre the stack in the screen-tall section */
+  @media (width < 40em) { /* phone: a third of the way down, so this heading and the footer's never share a screen */
+    #like > .like-layout { justify-content: flex-start; }
+    #like > .like-layout::before { content: ""; flex: 1 1 0; }
+    #like > .like-layout::after { content: ""; flex: 4 1 0; }
+  }
+  /* desktop: headline + lead on the left, the clap level with the headline in the empty right half */
+  @media (width >= 64em) {
+    #like > .like-layout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gutter); align-items: center; align-content: center; }
+    .like-layout > .section-head { grid-column: 1; grid-row: 1; }
+    .like-layout > .like-lead { grid-column: 1; grid-row: 2; }
+    .like-layout > .clap-row { grid-column: 2; grid-row: 1; justify-self: center; align-items: center; text-align: center; }
+    .like-layout > .like-tip { grid-column: 1; grid-row: 3; }
+  }
+  .clap-row { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
+  @media (width < 64em) { .clap-row { margin-top: var(--s-6); } }
+  /* setup: two screens where its three cards stack (the kit puts span-4 panel cards two-up from 1024 to 1279) */
+  @media (40em <= width < 64em) { #like .mo-lt__type { font-size: clamp(7.6rem, 1rem + 17.44vw, 12.15rem); } }
+  #install { --hm: 2; }
+  @media (40em <= width < 80em) { #install { --h: 2; } }
+  @media (64em <= width < 80em) { #faq .grid > .span-5 { grid-column: 1 / span 4; } #faq .faq { grid-column: 5 / -1; } }
+  .clap { position: relative; flex: none; width: 112px; height: 112px; border-radius: 50%; border: 1.5px solid color-mix(in oklab, var(--ink) 50%, transparent); background: var(--bg); color: var(--ink); font-size: 2.25rem; line-height: 1; display: grid; place-items: center; cursor: pointer; padding: 0; transition: border-color .2s, background-color .2s; }
+  .clap:hover { border-color: var(--action); }
+  .clap:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
+  .clap.is-done { background: var(--action); border-color: var(--action); cursor: default; }
+  .clap__ring { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #f5a84d; opacity: 0; pointer-events: none; }
+  .clap__spark { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #f5a84d; opacity: 0; pointer-events: none; transform: rotate(var(--a)) translateY(0); }
+  .clap__plus { position: absolute; left: 50%; top: -6px; transform: translate(-50%, 0); font: 500 .9375rem/1 var(--font-text); background: var(--action); color: var(--action-ink, #fff); border-radius: 99px; padding: 5px 9px; opacity: 0; pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .clap.is-clapping { animation: clap-pop .32s cubic-bezier(.3, 1.6, .5, 1); }
+    .clap.is-clapping .clap__ring { animation: clap-ring .5s ease-out; }
+    .clap.is-clapping .clap__spark { animation: clap-spark .55s ease-out; }
+    .clap.is-clapping .clap__plus { animation: clap-plus .8s ease-out; }
+  }
+  @keyframes clap-pop { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+  @keyframes clap-ring { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.5); } }
+  @keyframes clap-spark { 0% { opacity: 1; transform: rotate(var(--a)) translateY(-40px); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-68px); } }
+  @keyframes clap-plus { 0% { opacity: 0; transform: translate(-50%, 0); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -44px); } }
+  .clap-text p { margin: 0; }
+  .clap-text .clap-label { font: 500 var(--t-lead)/1.3 var(--font-text); }
+  .clap-count { color: var(--muted); margin-top: var(--s-2) !important; font-variant-numeric: tabular-nums; }
+  .clap-count:empty { display: none; }
+  #like:target .clap:not(.is-done) { animation: clap-call 1.2s ease-out 2; }
+  @keyframes clap-call { 0%, 100% { box-shadow: 0 0 0 0 rgb(245 168 77 / 0); } 30% { box-shadow: 0 0 0 10px rgb(245 168 77 / .35); } }
+  .nav-clap { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 0; }
+  .nav-clap.is-done { cursor: default; }
+  .nav__actions .offstage { display: none; }
+  @media (width < 64em) { #faq .t-lead { display: none; } }
+  @media (40em <= width < 64em) {
+    .closing__links .grid > .span-6 { grid-column: 1 / -1; }
+    .closing__links .grid > .footer__col { grid-column: auto / span 4; }
+  }
+  /* a phone: the three questions asked most, so the section stays one screen; the footer without its repeats */
+  @media (width < 40em) {
+    #faq .faq__item.not-phone { display: none; }
+    .footer__lede, .closing__links .footer__col:first-of-type, .close--type .t-small { display: none; }
+  }
+  .hero__art .ui-pause:focus-visible { outline: 2px solid #14173a; outline-offset: 2px; }
+  .works { display: flex; gap: var(--s-3); list-style: none; margin: var(--s-2) 0 0; padding: 0; }
+  .works li { width: 56px; height: 56px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); display: grid; place-items: center; }
+  .works img { width: 32px; height: auto; }
+  @media (width < 40em) { .works { justify-content: space-between; } .pt__num { font-size: 1.375rem; } }
+  .pt__menu { margin-top: 8px; background: #2a2d3b; border-radius: 10px; padding: 6px; display: grid; gap: 2px; font-size: .875rem; box-shadow: 0 0 0 1px rgb(255 255 255 / .1); }
+  .pt__menu span { padding: 6px 10px; border-radius: 6px; }
+  .pt__menu .is-on { background: #2563eb; }
+  /* touch screens: 44px hit areas without changing the drawing */
+  @media (pointer: coarse) {
+    .pt__play { position: relative; }
+    .pt__play::after { content: ""; position: absolute; inset: -7px 0; }
+    .pt__ab input { inset: -9px 0; }
+    :is(.footer ul, .footer__legal) a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+  /* Windows High Contrast drops fills and shadows: outline the chosen items instead */
+  @media (forced-colors: active) {
+    .pt__ab label:has(:checked), .src label:has(:checked), .clap.is-done { outline: 2px solid Highlight; outline-offset: -2px; }
+  }
+  /* the footer slab keeps the page's own button; in the evening grade the slab goes dark with it */
+  .footer--statement { --action: var(--p-action); --action-ink: var(--p-action-ink); }
+  @media (prefers-color-scheme: dark) {
+    .footer--statement { --ground-bg: #202446; --ground-surface: #2a2f58; --ground-ink: #f6f5f1; --ground-muted: #b5b7c6; }
+  }
+</style>
+</head>
+<body>
+<!-- type: software (site-kind software)
+     deal: hero collage, nav nav-centre (nav-cards re-dealt: no photographs for its panel), close close-type,
+           footer footer-statement, rhythm surface-pairs, buttons tonal, mark: the client's logo (ring dealt, replaced),
+           ground sage, effect painterly-landscape in the hero frame, card grounds gradient-mesh (still)
+     palette: the client's own navy and amber from the app icon (start.mjs brand), type outfit (self-hosted)
+     moments: liquid-type in #like (its own statement section) -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#hero-h">Skip to content</a>
+    <a class="nav__logo" href="#top"><img src="logo-96.webp" width="28" height="28" alt="">PitchTap</a>
+    <nav class="nav__links" id="site-nav" aria-label="Main">
+      <ul class="nav__list" role="list">
+        <li class="nav__item"><a class="nav__link" href="#how">Features</a></li>
+        <li class="nav__item"><a class="nav__link" href="#faq">Questions</a></li>
+        <li class="nav__item"><a class="nav__link" href="#install">Setup</a></li>
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link like-link" href="#like">Clap</a>
+      <button class="nav__link nav-clap like" type="button" data-done="Clapped" hidden><span aria-hidden="true">👏</span><span class="like-label">Clap</span></button>
+      <a class="btn btn--primary" href="https://github.com/gkudva96/pitchtap/releases/latest/download/PitchTap.zip">Download for Mac</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--collage" data-enter>
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h" tabindex="-1">Pitch shifter for any song on your Mac</h1>
+        <p class="hero__lead">PitchTap changes the key of Spotify, Apple Music, YouTube or your whole Mac by up to 12 semitones, live. The tempo stays the same.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://github.com/gkudva96/pitchtap/releases/latest/download/PitchTap.zip">Download for Mac<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="https://github.com/gkudva96/pitchtap"><svg class="btn__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.9z"/></svg>Star on GitHub</a>
+        </div>
+        <p class="hero__proof">Free and open source. macOS 14.4 or later, Apple silicon. <a class="link" href="#install">See setup</a></p>
+        <div class="award">
+          <a href="https://macpip.com/apps/pitchtap?ref=badge" target="_blank" rel="noopener"><picture><source srcset="macpip-dark.svg" media="(prefers-color-scheme: dark)"><img src="macpip-light.svg" width="126" height="40" alt="PitchTap was #1 of the day on MacPip on December 6"></picture></a>
+        </div>
+        <div class="listed">
+          <p class="t-label">Listed on</p>
+          <div class="listed__row">
+            <a href="https://alternativeto.net/software/pitchtap/about/?utm_source=badge&amp;utm_medium=referral" target="_blank" rel="noopener"><picture><source srcset="alternativeto-dark.svg" media="(prefers-color-scheme: dark)"><img loading="lazy" src="alternativeto-light.svg" width="118" height="40" alt="PitchTap on AlternativeTo"></picture></a>
+            <a href="https://macbase.app/apps/pitchtap?ref=badge" target="_blank" rel="noopener"><picture><source srcset="macbase-dark.svg" media="(prefers-color-scheme: dark)"><img loading="lazy" src="macbase-light.svg" width="126" height="40" alt="PitchTap is featured on MacBase"></picture></a>
+            <a href="https://macnative.io/apps/pitchtap?utm_source=macnative-badge&amp;utm_medium=referral" target="_blank" rel="noopener"><picture><source srcset="macnative-dark.svg" media="(prefers-color-scheme: dark)"><img loading="lazy" src="macnative-light.svg" width="146" height="40" alt="PitchTap is listed on MacNative"></picture></a>
+          </div>
+        </div>
+      </div>
+      <div class="hero__art span-6 start-7" data-fx="painterly-landscape" data-fx-seed="7" data-fx-palette='{"bg":"#a3b0b6","accent":"#d9a15f"}' data-fx-params='{"blur":1,"brush":0.35,"slope":0,"hillY":0.3,"horizon":0.62,"calm":0.2,"calmX":0.3,"calmY":0.4,"drift":0.01,"side":1}'>
+        <p class="sr-only">The PitchTap menu under the Mac menu bar, shifting Spotify a whole step down</p>
+        <div class="ly-piece ly-piece--main pt-bar" aria-hidden="true">
+          <span class="pt-bar__item"><img width="24" height="24" src="logo-96.webp" alt="">−2</span><span class="pt-bar__glyph"></span><span>Sat 14:20</span>
+        </div>
+        <div class="ly-piece pt ui-pt" aria-hidden="true">
+          <div class="pt__head"><span class="pt__name"><img width="24" height="24" src="logo-96.webp" alt="">PitchTap</span><span class="pt__switch"></span></div>
+          <div class="pt__status">Shifting Spotify → MacBook Pro Speakers</div>
+          <div class="pt__card"><p class="pt__label">Source</p><span class="pt__pick"><img width="24" height="24" src="assets/icons/spotify.svg" alt="">Spotify</span></div>
+          <div class="pt__card">
+            <p class="pt__label">Key</p>
+            <div class="pt__key"><span class="pt__step">−</span><span class="pt__num">−2</span><span class="pt__step">+</span></div>
+            <p class="pt__desc">Whole step down</p>
+            <div class="pt__track" style="--pt-fill: 41.6%"><i></i><b></b></div>
+            <div class="pt__ab"><span>Original</span><span class="is-on">Shifted</span></div>
+          </div>
+        </div>
+        <div class="ly-piece ly-piece--note pt-note" aria-hidden="true" data-ly-steps="560">
+          <h3>Spotify <span class="pt-note__chip" data-step data-step-at="4">Shifting</span></h3>
+          <div class="pt-note__line" data-step><i>✓</i><span>Key <b>2 semitones down</b></span></div>
+          <div class="pt-note__line" data-step><i>✓</i><span>Tempo <b>unchanged</b></span></div>
+          <div class="pt-note__line" data-step><i>✓</i><span>Other apps <b>untouched</b></span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 class="span-5" id="how-h">One app or the whole Mac, moved by semitones</h2>
+        <p class="span-6 start-7 t-lead muted">Pick the app you hear, then press − or +. Each press is one semitone, up to an octave either way. Press play in the preview below, then change the key and hear it move. <a class="link" href="#faq">See questions</a></p>
+      </div>
+      <div class="ui ui-app app fill" role="group" aria-label="A playable preview of the PitchTap menu: play a sample, change the key">
+        <div class="app__pane app__pane--list">
+          <div class="src__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>Source</div>
+          <fieldset class="src" id="src"><legend class="sr-only">Source</legend>
+            <label><input class="sr-only" type="radio" name="src" value="All system audio"><span class="src__ic src__ic--all" aria-hidden="true">♫</span><span><b>All system audio</b><small>Every app at once</small></span><span class="src__tick" aria-hidden="true">✓</span></label>
+            <label><input class="sr-only" type="radio" name="src" value="Spotify" data-ic="assets/icons/spotify.svg"><span class="src__ic"><img loading="lazy" width="24" height="24" src="assets/icons/spotify.svg" alt=""></span><span><b>Spotify</b><small>Music</small></span><span class="src__tick" aria-hidden="true">✓</span></label>
+            <label><input class="sr-only" type="radio" name="src" value="Apple Music" data-ic="assets/icons/applemusic.svg"><span class="src__ic"><img loading="lazy" width="24" height="24" src="assets/icons/applemusic.svg" alt=""></span><span><b>Apple Music</b><small>Music</small></span><span class="src__tick" aria-hidden="true">✓</span></label>
+            <label><input class="sr-only" type="radio" name="src" value="Safari" data-ic="assets/icons/safari.svg" checked><span class="src__ic"><img loading="lazy" width="24" height="24" src="assets/icons/safari.svg" alt=""></span><span><b>Safari</b><small>YouTube and other sites</small></span><span class="src__tick" aria-hidden="true">✓</span></label>
+            <label><input class="sr-only" type="radio" name="src" value="Google Chrome" data-ic="assets/icons/chrome.svg"><span class="src__ic"><img loading="lazy" width="24" height="24" src="assets/icons/chrome.svg" alt=""></span><span><b>Google Chrome</b><small>YouTube and other sites</small></span><span class="src__tick" aria-hidden="true">✓</span></label>
+          </fieldset>
+        </div>
+        <div class="app__pane app__pane--open">
+          <div class="pt ui-pt" id="live">
+            <div class="pt__head"><span class="pt__name"><img loading="lazy" width="24" height="24" src="logo-96.webp" alt="">PitchTap</span><button class="pt__play" type="button" data-live="play" data-state="paused"><span class="pt__play-ic" aria-hidden="true"></span><span data-live="playlabel">Play a sample</span></button></div>
+            <div class="pt__status" data-live="status">Shifting Safari → MacBook Pro Speakers</div>
+            <div class="pt__card"><p class="pt__label">Source</p><span class="pt__pick"><img loading="lazy" width="24" height="24" data-live="ic" src="assets/icons/safari.svg" alt=""><span data-live="src">Safari</span></span></div>
+            <div class="pt__card">
+              <p class="pt__label">Key</p>
+              <div class="pt__key"><button class="pt__step" type="button" data-live="down" aria-label="One semitone down">−</button><span class="pt__num" data-live="num">+2</span><button class="pt__step" type="button" data-live="up" aria-label="One semitone up">+</button></div>
+              <p class="pt__desc" data-live="desc">Whole step up</p>
+              <div class="pt__track" data-live="track" style="--pt-fill: 58.3%" aria-hidden="true"><i></i><b></b></div>
+              <fieldset class="pt__ab"><legend class="sr-only">Listen to</legend><label for="ab-orig" data-live="orig"><input id="ab-orig" type="radio" name="ab" value="orig">Original</label><label for="ab-shift" class="is-on" data-live="shift"><input id="ab-shift" type="radio" name="ab" value="shift" checked>Shifted</label></fieldset>
+            </div>
+            <div class="pt__card pt__extra"><div class="pt__row"><span class="pt__label" style="margin:0">Tuning</span><small>Standard (A = 440 Hz)</small></div><div class="pt__row" style="margin-top:8px"><small>Fine tune</small><small>0 cents</small></div></div>
+            <p class="pt__hint pt__extra" data-live="hint">Playing along on guitar, ukulele or another fretted instrument: capo 2 with the original chord shapes.</p>
+            <p class="sr-only" role="status" data-live="say"></p>
+          </div>
+        </div>
+      </div>
+      <p class="demo-credit">Music: <a href="https://opengameart.org/content/snowfall" rel="noopener">Snowfall</a> by Kistol (CC0), a 50-second music loop. Shifted with <a href="https://signalsmith-audio.co.uk/code/stretch/" rel="noopener">Signalsmith Stretch</a>, the engine inside the app.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">Questions</h2>
+          <p class="t-lead muted">What people ask before they install it.</p>
+          <ul class="works" role="list" aria-label="Works with">
+            <li><img loading="lazy" src="assets/icons/spotify.svg" alt="Spotify" width="40" height="40"></li><li><img loading="lazy" src="assets/icons/applemusic.svg" alt="Apple Music" width="40" height="40"></li><li><img loading="lazy" src="assets/icons/safari.svg" alt="Safari" width="40" height="40"></li><li><img loading="lazy" src="assets/icons/chrome.svg" alt="Chrome" width="40" height="40"></li><li><img loading="lazy" src="assets/icons/youtube.svg" alt="YouTube" width="40" height="28"></li>
+          </ul>
+          <p><a class="link" href="privacy.html">See privacy notes</a></p>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>How do I change the key of a song on Spotify?</h3><p>Pick Spotify as the source and press − or +. Each step is one semitone.</p></div>
+          <div class="faq__item"><h3>Can I change the pitch without changing the tempo?</h3><p>Yes. Up to 12 semitones either way, plus 50 cents of fine tuning, at the same speed.</p></div>
+          <div class="faq__item not-phone"><h3>Which apps does it work with?</h3><p>Any app that plays sound, a video call too, or all sound on your Mac at once.</p></div>
+          <div class="faq__item not-phone"><h3>Does PitchTap put video out of sync?</h3><p>Slightly: the shift takes about 0.15 seconds, so lips can move a moment early.</p></div>
+          <div class="faq__item"><h3>Is PitchTap free?</h3><p>Yes, and open source, with no ads or account. If it helps, <a class="inline-link" href="https://ko-fi.com/gkudva96" rel="noopener">buy me a coffee</a>.</p></div>
+          <div class="faq__item"><h3>Does PitchTap record or upload my audio?</h3><p>No. The sound is shifted on your Mac and played straight back. It goes online only to check for updates.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="install-h">PitchTap setup in 3 steps</h2>
+        <p>PitchTap isn't signed with a paid Apple certificate yet, so macOS asks once. <a class="link" href="https://github.com/gkudva96/pitchtap#%EF%B8%8F-download">Read the guide</a></p>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3><span class="sr-only">Step 1: </span>Install and allow it once</h3>
+          <p>Unzip, drag PitchTap to Applications and open it. When macOS says it can't verify it, click Done, then Open Anyway in System Settings › Privacy &amp; Security.</p>
+          <div class="panel" data-fx="gradient-mesh" data-fx-seed="21" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}' data-fx-params='{"speed":0}'>
+            <picture><source type="image/webp" srcset="gatekeeper-warning.webp 1x, gatekeeper-warning@2x.webp 2x, gatekeeper-warning@3x.webp 3x"><img class="shot" src="gatekeeper-warning.png" width="372" height="380" loading="lazy" alt="macOS dialog: “PitchTap” Not Opened, with Move to Trash and Done buttons"></picture>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3><span class="sr-only">Step 2: </span>Pick the app you hear</h3>
+          <p>Click PitchTap in the menu bar, then choose Spotify, Apple Music, a browser, a video call or all sound on your Mac.</p>
+          <div class="panel" data-fx="gradient-mesh" data-fx-seed="22" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}' data-fx-params='{"speed":0}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:300px;--ax:max(24px, 50% - 150px);--ay:32px;--ay-sm:16px">
+              <div class="pt ui-pt" role="img" aria-label="The PitchTap Source picker, with Apple Music chosen">
+                <div class="pt__card" style="margin:0"><p class="pt__label">Source</p><span class="pt__pick"><img loading="lazy" width="24" height="24" src="assets/icons/applemusic.svg" alt="">Apple Music</span></div>
+                <div class="pt__menu"><span>All system audio</span><span class="is-on">✓ Apple Music</span><span>Safari</span></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3><span class="sr-only">Step 3: </span>Press − or + to move the key</h3>
+          <p>Each press is one semitone. Tap Original to hear the song as it was.</p>
+          <div class="panel" data-fx="gradient-mesh" data-fx-seed="23" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}' data-fx-params='{"speed":0}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:300px;--ax:max(24px, 50% - 150px);--ay:32px;--ay-sm:16px">
+              <div class="pt ui-pt" role="img" aria-label="The PitchTap key set to 3 semitones up, a minor 3rd">
+                <div class="pt__card" style="margin:0"><p class="pt__label">Key</p><div class="pt__key"><span class="pt__step">−</span><span class="pt__num">+3</span><span class="pt__step">+</span></div><p class="pt__desc">Minor 3rd up</p><div class="pt__ab"><span>Original</span><span class="is-on">Shifted</span></div></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="like">
+    <div class="wrap like-layout">
+      <div class="section-head" data-moment="liquid-type">
+        <h2 class="mo-lt__type" id="like-h">A clap for<br> PitchTap</h2>
+      </div>
+      <p class="t-lead like-lead">Got it working? A clap tells me it's worth keeping.</p>
+      <div class="clap-row like-actions">
+        <button class="clap like" type="button" aria-label="Clap for PitchTap" hidden>
+          <span aria-hidden="true">👏</span>
+          <span class="clap__ring" aria-hidden="true"></span>
+          <span class="clap__spark" style="--a:0deg" aria-hidden="true"></span><span class="clap__spark" style="--a:60deg" aria-hidden="true"></span><span class="clap__spark" style="--a:120deg" aria-hidden="true"></span><span class="clap__spark" style="--a:180deg" aria-hidden="true"></span><span class="clap__spark" style="--a:240deg" aria-hidden="true"></span><span class="clap__spark" style="--a:300deg" aria-hidden="true"></span>
+          <span class="clap__plus" aria-hidden="true">+1</span>
+        </button>
+        <div class="clap-text">
+          <p class="clap-label like-label" aria-live="polite" hidden>Clap once</p>
+          <p class="like-count clap-count"></p>
+        </div>
+        <a class="btn btn--secondary like-fallback" href="https://github.com/gkudva96/pitchtap" hidden><svg class="btn__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.9z"/></svg>Star on GitHub</a>
+      </div>
+      <div class="like-tip">
+        <p class="muted">Made with care in my spare time. If it helped you, a coffee would make my day.</p>
+        <a class="btn btn--secondary" href="https://ko-fi.com/gkudva96" rel="noopener">Buy me a coffee <span aria-hidden="true">☕</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement" id="contact">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Download PitchTap for your Mac</h2>
+        <p class="t-small muted">Free, with no account or ads. It updates itself.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://github.com/gkudva96/pitchtap/releases/latest/download/PitchTap.zip">Download for Mac<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top"><img loading="lazy" src="logo-96.webp" width="28" height="28" alt="">PitchTap</a>
+          <p class="footer__lede">A menu-bar app that changes the pitch of any app's sound, live.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>App</h3><ul role="list"><li><a href="#how">Features</a></li><li><a href="#install">Setup</a></li><li><a href="#faq">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Code</h3><ul role="list"><li><a href="https://github.com/gkudva96/pitchtap/tree/main">Source on GitHub</a></li><li><a href="https://github.com/gkudva96/pitchtap/releases">Releases</a></li><li><a href="https://github.com/gkudva96/pitchtap/issues">Report a problem</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Licence</h3><ul role="list"><li><a href="https://github.com/gkudva96/pitchtap/blob/main/LICENSE">GPL-3.0</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 PitchTap &nbsp; <a href="privacy.html">Privacy</a> &nbsp; Product names and logos are trademarks of their owners.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script>
+// The live menu in #how: the app's own wording (Params.swift): interval names and the fretted-instrument hint.
+(() => {
+  const root = document.getElementById('live'); if (!root) return;
+  const $ = (k) => root.querySelector(`[data-live="${k}"]`);
+  const NAMES = ["", "Half step", "Whole step", "Minor 3rd", "Major 3rd", "4th", "Tritone", "5th", "Minor 6th", "Major 6th", "Minor 7th", "Major 7th", "Octave"];
+  let semi = 2, orig = false, src = 'Safari'; // differs from the hero's Spotify −2 on purpose
+  // Sound: the app's engine (Signalsmith Stretch, default preset, 8 kHz tonality limit) as WASM, loaded on the first press of Play.
+  const CLIP = 'assets/audio/snowfall.m4a';
+  const sound = (() => {
+    let ctx, node, ready, playing = false, want = 0;
+    const btn = $('play'), label = $('playlabel');
+    // the label says Play or Pause, so no aria-pressed as well (it would read "Pause, pressed")
+    const show = (on, text) => { btn.dataset.state = on ? 'playing' : 'paused'; label.textContent = text; };
+    // aria-disabled, not disabled: the button stays focusable, so keyboard users can still read why
+    const off = () => { btn.setAttribute('aria-disabled', 'true'); show(false, "No sound in this browser"); };
+    const load = () => ready ??= (async () => {
+      ctx = new AudioContext();
+      const [{ default: Stretch }, clip] = await Promise.all([
+        import('./assets/audio/SignalsmithStretch.mjs'),
+        fetch(CLIP).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error('clip ' + r.status)))),
+      ]);
+      const buf = await ctx.decodeAudioData(clip);
+      // one (unconnected) input: with none, the library's worklet throws whenever it is paused and stops for good
+      node = await Stretch(ctx, { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [buf.numberOfChannels] });
+      node.connect(ctx.destination);
+      await node.addBuffers([...Array(buf.numberOfChannels)].map((_, c) => buf.getChannelData(c)));
+      node.schedule({ input: 0, rate: 1, semitones: want, loopStart: 0, loopEnd: buf.duration });
+    })();
+    const play = async () => {
+      btn.setAttribute('aria-busy', 'true'); label.textContent = 'Loading…';
+      try {
+        await load(); await ctx.resume();
+        node.schedule({ active: true, semitones: want }); playing = true; show(true, 'Pause');
+      } catch (e) {
+        console.warn('[PitchTap demo]', e); ready = null;
+        off();
+      } finally { btn.removeAttribute('aria-busy'); }
+    };
+    const pause = () => { node?.schedule({ active: false }); playing = false; show(false, 'Play a sample'); };
+    if (!window.AudioWorkletNode) off();
+    btn.addEventListener('click', () => {
+      if (btn.getAttribute('aria-disabled') === 'true') return;
+      playing ? pause() : btn.getAttribute('aria-busy') || play();
+    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && playing) pause(); });
+    return { set: (n) => { want = n; if (node) node.schedule({ semitones: n }); } };
+  })();
+  const sign = (n) => (n > 0 ? '+' + n : n < 0 ? '−' + -n : '0');
+  const hint = (s) => {
+    const f = ((s % 12) + 12) % 12, p = 'Playing along on guitar, ukulele or another fretted instrument: ';
+    if (f === 0) return '';
+    return f <= 7 ? p + `capo ${f} with the original chord shapes.` : p + `tune down ${12 - f} semitone${12 - f === 1 ? '' : 's'} and use the original chord shapes.`;
+  };
+  const draw = () => {
+    sound.set(orig ? 0 : semi);
+    $('num').textContent = sign(semi);
+    $('num').style.opacity = orig ? .45 : 1;
+    $('desc').textContent = orig ? 'Playing the original key' : semi === 0 ? 'Original key' : NAMES[Math.abs(semi)] + (semi > 0 ? ' up' : ' down');
+    $('track').style.setProperty('--pt-fill', ((semi + 12) / 24 * 100).toFixed(1) + '%');
+    $('hint').textContent = orig ? '' : hint(semi);
+    $('orig').classList.toggle('is-on', orig); $('orig').querySelector('input').checked = orig;
+    $('shift').classList.toggle('is-on', !orig); $('shift').querySelector('input').checked = !orig;
+    $('status').textContent = `Shifting ${src} → MacBook Pro Speakers`;
+  };
+  // one polite status line for screen readers, set only after a change (nothing is read at load)
+  const say = (text) => { $('say').textContent = text; };
+  const sayKey = () => {
+    const n = Math.abs(semi);
+    say(semi === 0 ? 'Original key' : `${$('desc').textContent}, ${n} semitone${n === 1 ? '' : 's'}`);
+  };
+  $('down').addEventListener('click', () => { semi = Math.max(-12, semi - 1); orig = false; draw(); sayKey(); });
+  $('up').addEventListener('click', () => { semi = Math.min(12, semi + 1); orig = false; draw(); sayKey(); });
+  $('orig').querySelector('input').addEventListener('change', () => { orig = true; draw(); say('Playing the original key'); });
+  $('shift').querySelector('input').addEventListener('change', () => { orig = false; draw(); sayKey(); });
+  document.querySelectorAll('#src input').forEach((r) => r.addEventListener('change', () => {
+    src = r.value; $('src').textContent = src;
+    const ic = $('ic');
+    if (r.dataset.ic) { ic.src = r.dataset.ic; ic.hidden = false; } else ic.hidden = true;
+    draw(); say(`Shifting ${src}`);
+  }));
+  draw();
+})();
+
+// 👏 counter. Every .like button shares one state; they stay hidden unless the counter answers.
+(() => {
+  const API = location.hostname === "gkudva96.github.io" ? "https://pitchtap-stats.pitchtap-app.workers.dev/like" : "http://localhost:8799/like";
+  const SHOW_FROM = 25; // below this the number stays hidden
+  const btns = [...document.querySelectorAll(".like")], labels = [...document.querySelectorAll(".like-label")], counts = [...document.querySelectorAll(".like-count")];
+  let liked = false;
+  try { liked = localStorage.getItem("pitchtap-liked") === "1"; } catch {}
+  const show = (n) => counts.forEach((c) => { c.textContent = n >= SHOW_FROM ? n.toLocaleString("en") + " people clapped for PitchTap" : ""; });
+  // done once: aria-disabled (it can't be undone), and the nav button's name stays its visible word
+  const thanks = (text = "Thanks for the clap") => {
+    btns.forEach((b) => { b.setAttribute("aria-disabled", "true"); b.classList.add("is-done"); });
+    labels.forEach((l) => { l.textContent = l.closest(".nav-clap") ? "Clapped" : text; });
+  };
+  // the count is asked for on load: the nav's one-click clap needs it (privacy.html says so)
+  const load = () => fetch(API).then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => {
+    show(d.likes);
+    if (liked) thanks();
+    btns.forEach((b) => (b.hidden = false));
+    labels.forEach((l) => (l.hidden = false));
+    document.querySelectorAll(".like-link").forEach((a) => (a.hidden = true));
+  }).catch(() => document.querySelectorAll(".like-fallback").forEach((a) => (a.hidden = false))); // counter down: offer the star instead
+  load();
+  btns.forEach((b) => b.addEventListener("click", () => {
+    if (liked) return;
+    liked = true; thanks();
+    const big = document.querySelector(".clap");
+    big.classList.remove("is-clapping"); void big.offsetWidth; big.classList.add("is-clapping");
+    if (!big.getAnimations().length) big.classList.remove("is-clapping"); // reduced motion: no animation, so no animationend
+    else big.addEventListener("animationend", (e) => { if (e.target === big) big.classList.remove("is-clapping"); }, { once: true });
+    try { localStorage.setItem("pitchtap-liked", "1"); } catch {}
+    fetch(API, { method: "POST" }).then((r) => r.json()).then((d) => show(d.likes)).catch(() => thanks("Thanks! (the counter didn't answer)"));
+  }));
+  // the nav's clap steps aside while the big one is on screen (one button per action on a screen)
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => {
+    document.querySelectorAll(".nav-clap, .like-link").forEach((el) => el.classList.toggle("offstage", e.isIntersecting && !el.contains(document.activeElement)));
+  }).observe(document.querySelector(".like-actions"));
+})();
+</script>
+</body>
+</html>
