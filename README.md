@@ -5,13 +5,13 @@
 <h1 align="center">PitchTap</h1>
 
 <p align="center">
-  <b>Change the pitch of any song on your Mac. Same tempo.</b><br>
-  Live, for Spotify, Apple Music, YouTube, a video call, or your whole Mac.<br>
-  <a href="https://gkudva96.github.io/pitchtap/">Website</a> · <a href="https://github.com/gkudva96/pitchtap/releases/latest">Download</a>
+  <b>Change the pitch of any song on your Mac or Windows PC. Same tempo.</b><br>
+  Live, for Spotify, Apple Music, YouTube, a video call, or your whole computer.<br>
+  <a href="https://gkudva96.github.io/pitchtap/">Website</a> · <a href="https://github.com/gkudva96/pitchtap/releases/latest">Download for Mac</a> · <a href="https://github.com/gkudva96/pitchtap/releases/tag/win-v0.1.0">Download for Windows</a>
 </p>
 
 <p align="center">
-  🔒 <b>Private by design.</b> Your audio is processed on your own Mac as it plays.<br>
+  🔒 <b>Private by design.</b> Your audio is processed on your own computer as it plays.<br>
   Nothing is recorded, saved or sent anywhere. No account, no tracking.
 </p>
 
@@ -19,7 +19,7 @@
 
 ## ✨ What it does
 
-PitchTap is a free, open-source **pitch shifter and key changer for macOS**. It sits quietly in your menu bar: turn it on, pick what you want to hear, and slide the pitch up or down. The music stays at the same tempo; only the key changes.
+PitchTap is a free, open-source **pitch shifter and key changer for macOS and Windows**. It sits quietly in your menu bar (on Windows, the system tray): turn it on, pick what you want to hear, and slide the pitch up or down. The music stays at the same tempo; only the key changes.
 
 - 🎤 **Sing along or karaoke in your range.** Drop a song two semitones so the chorus fits your voice.
 - 🎸 **Play along with recordings.** Transpose a song to a key you know, or match it to your instrument's tuning.
@@ -31,11 +31,13 @@ PitchTap is a free, open-source **pitch shifter and key changer for macOS**. It 
 
 > **What's a semitone?** It's one key on a piano. **+1** moves everything up one key, **+12** a whole octave. **Cents** are for fine tuning: 100 cents make one semitone.
 
-**You need:** a Mac with Apple silicon (M1 or later) running macOS 14.4 (Sonoma) or newer. PitchTap works with any app that plays sound, browsers included.
+**You need:** a Mac with Apple silicon (M1 or later) running macOS 14.4 (Sonoma) or newer, or a 64-bit PC with Windows 11. PitchTap works with any app that plays sound, browsers included.
 
 ---
 
 ## ⬇️ Download
+
+### Mac
 
 1. Download **PitchTap.zip** from the [latest release](https://github.com/gkudva96/pitchtap/releases/latest), open it, and drag **PitchTap** into your Applications folder.
 2. Double-click PitchTap. Because it isn't signed with a paid Apple developer certificate, macOS says it can't verify it. This is expected: click **Done**, not Move to Trash.
@@ -46,11 +48,21 @@ PitchTap is a free, open-source **pitch shifter and key changer for macOS**. It 
 
 **Updates install themselves (from 0.4.0 on).** PitchTap checks once a day. When a new version is out, it shows what's new with an **Install Update** button, and you don't repeat the steps above. You can also choose **Check for Updates…** from the ⚙︎ menu. Coming from 0.3.0 or earlier? Download 0.4.0 once by hand; macOS will ask for the audio permission one more time.
 
+### Windows
+
+1. Download **PitchTap-Setup.exe** from the [Windows release](https://github.com/gkudva96/pitchtap/releases/tag/win-v0.1.0) and open it.
+2. Because it isn't signed with a paid certificate, Windows may say *Windows protected your PC*. This is expected: click **More info**, then **Run anyway**.
+3. Follow the installer. It doesn't need an administrator password, and PitchTap opens when it's done.
+
+**Updates:** PitchTap checks once a day and offers to install a new version. You can also choose **Check for updates…** from the ⚙ menu.
+
 Prefer to build it yourself? See [For developers](#-for-developers).
 
 ---
 
 ## 🚀 Get started
+
+### Mac
 
 1. **Find it in your menu bar.** PitchTap has no Dock icon; the first time you open it, a welcome window shows where to look. It lives at the top-right of your screen:
 
@@ -69,11 +81,15 @@ Prefer to build it yourself? See [For developers](#-for-developers).
 
 2. **Allow audio access once.** The first time you switch PitchTap on, macOS asks whether PitchTap may record system audio. Click **Allow**. "Recording" is just Apple's name for letting one app hear another app's sound; PitchTap uses it only to tap the audio and shift its pitch as it plays. Nothing is recorded, saved or sent anywhere.
 
+### Windows
+
+Look for the gold note in the system tray, at the bottom-right of your screen. It may be behind the **^** arrow; drag it onto the taskbar to keep it in view. Click it to open the controls. Windows doesn't ask for any permission.
+
 ---
 
 ## 🎚️ Using PitchTap
 
-Click the menu-bar icon to open the controls:
+Click the menu-bar or tray icon to open the controls. They're nearly the same on both; the table describes the Mac app.
 
 | Control | What it does |
 |---|---|
@@ -87,12 +103,12 @@ Click the menu-bar icon to open the controls:
 
 ### ⌨️ Shortcuts (work from any app)
 
-| Keys | Action |
-|---|---|
-| <kbd>⌃ Control</kbd> <kbd>⌥ Option</kbd> <kbd>↑</kbd> | Up one semitone (also turns PitchTap on) |
-| <kbd>⌃ Control</kbd> <kbd>⌥ Option</kbd> <kbd>↓</kbd> | Down one semitone |
-| <kbd>⌃ Control</kbd> <kbd>⌥ Option</kbd> <kbd>B</kbd> | Original / Shifted |
-| <kbd>⌃ Control</kbd> <kbd>⌥ Option</kbd> <kbd>0</kbd> | Reset to normal pitch |
+| Mac | Windows | Action |
+|---|---|---|
+| <kbd>⌃ Control</kbd> <kbd>⌥ Option</kbd> <kbd>↑</kbd> | <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>↑</kbd> | Up one semitone (also turns PitchTap on) |
+| <kbd>⌃ Control</kbd> <kbd>⌥ Option</kbd> <kbd>↓</kbd> | <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>↓</kbd> | Down one semitone |
+| <kbd>⌃ Control</kbd> <kbd>⌥ Option</kbd> <kbd>B</kbd> | <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>B</kbd> | Original / Shifted |
+| <kbd>⌃ Control</kbd> <kbd>⌥ Option</kbd> <kbd>0</kbd> | <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Home</kbd> | Reset to normal pitch |
 
 ### 🎯 Handy settings
 
@@ -106,7 +122,7 @@ Click the menu-bar icon to open the controls:
 ### 🎛️ Choosing a source
 
 - **One app** (e.g. *Spotify*) shifts only that app. Everything else, like notifications or a video call, sounds normal. PitchTap remembers your choice: if the app is closed, it waits and starts shifting the moment the app plays again.
-- **All system audio** shifts everything your Mac plays, including alert sounds.
+- **All system audio** shifts everything your computer plays. On a Mac that includes alert sounds; on Windows, system sounds stay as they are.
 - Browsers show up as one entry (e.g. *Safari*) even though they use several background processes for sound.
 
 ### 💬 What the status line means
@@ -125,9 +141,9 @@ If you enjoy PitchTap, a ⭐ on GitHub helps other people find it.
 ## ❓ FAQ
 
 <details>
-<summary><b>How do I change the pitch of a song on Spotify on a Mac?</b></summary>
+<summary><b>How do I change the pitch of a song on Spotify?</b></summary>
 
-Open PitchTap from the menu bar, choose **Spotify** as the source, and press **−** or **+**. Each step is one semitone (musicians: that changes the key), and Spotify keeps playing at its normal speed. The same works for Apple Music, YouTube in any browser, or any other app.
+Open PitchTap from the menu bar or system tray, choose **Spotify** as the source, and press **−** or **+**. Each step is one semitone (musicians: that changes the key), and Spotify keeps playing at its normal speed. The same works for Apple Music, YouTube in any browser, or any other app.
 </details>
 
 <details>
@@ -143,15 +159,17 @@ Any app that plays sound, or all system audio at once. See [Choosing a source](#
 </details>
 
 <details>
-<summary><b>Which Macs does it run on?</b></summary>
+<summary><b>Which computers does it run on?</b></summary>
 
-Macs with Apple silicon (M1 or newer) on macOS 14.4 or later. 14.4 is the version that added the audio taps PitchTap is built on. Intel Macs aren't supported yet.
+**Mac:** Macs with Apple silicon (M1 or newer) on macOS 14.4 or later. 14.4 is the version that added the audio taps PitchTap is built on. Intel Macs aren't supported yet.
+
+**Windows:** 64-bit PCs with Windows 11.
 </details>
 
 <details>
 <summary><b>Does it record or upload my audio?</b></summary>
 
-No. macOS calls the permission "audio recording" because that's how Apple names access to another app's sound, but PitchTap uses it only to tap the audio: the sound goes in, is shifted on your Mac, and plays straight back out. It's never saved to disk or sent to any server. The only thing PitchTap fetches from the internet is its update check.
+No. macOS calls the permission "audio recording" because that's how Apple names access to another app's sound, but PitchTap uses it only to tap the audio: the sound goes in, is shifted on your computer, and plays straight back out. It's never saved to disk or sent to any server. The only thing PitchTap fetches from the internet is its update check.
 </details>
 
 <details>
@@ -171,9 +189,17 @@ macOS only shows it for about an hour after the warning. Double-click PitchTap a
 </details>
 
 <details>
+<summary><b>Windows won't let me open the installer</b></summary>
+
+If there's no **Run anyway** button, Smart App Control may be blocking it, as it does with many apps that aren't signed. It has no exception for a single app, so PitchTap can't be installed while it's on.
+</details>
+
+<details>
 <summary><b>I switched it on but hear nothing</b></summary>
 
-Open System Settings › Privacy & Security › **Screen & System Audio Recording**, make sure **PitchTap** is switched on, then switch PitchTap off and on again from its menu.
+**On a Mac:** open System Settings › Privacy & Security › **Screen & System Audio Recording**, make sure **PitchTap** is switched on, then switch PitchTap off and on again from its menu.
+
+**On Windows:** check that the right app is chosen under **Source**, then switch PitchTap off and on again.
 </details>
 
 <details>
@@ -197,13 +223,13 @@ Nothing to do. PitchTap follows your current output device automatically.
 <details>
 <summary><b>The sound is slightly behind the picture in videos</b></summary>
 
-PitchTap needs about 0.15 s to shift the sound. It's unnoticeable for music, but you may spot it as lip-sync on close-ups.
+PitchTap needs about 0.15 s to shift the sound on a Mac, and about 0.2 s on Windows. It's unnoticeable for music, but you may spot it as lip-sync on close-ups.
 </details>
 
 <details>
 <summary><b>How do I get normal sound back?</b></summary>
 
-Flip the **Pitch shift** switch off, press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>0</kbd> for zero shift, or quit PitchTap. If PitchTap ever crashes, macOS restores the original audio automatically.
+Flip the **Pitch shift** switch off, press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>0</kbd> (Windows: <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Home</kbd>) for zero shift, or quit PitchTap. If PitchTap ever crashes, the original audio comes back automatically. If a Windows PC loses power while PitchTap is shifting, the app may stay silent until you open PitchTap again.
 </details>
 
 <details>
@@ -221,19 +247,22 @@ Yes. PitchTap never touches the music files. It only adjusts the sound after the
    (its direct sound is muted while PitchTap is on)
 ```
 
-1. **Listen in.** macOS lets PitchTap take a copy of one app's audio (or all audio). The original is muted, so you don't hear it twice.
+1. **Listen in.** PitchTap takes a copy of one app's audio (or all audio). The original is muted (on Windows, turned down until you can't hear it), so you don't hear it twice.
 2. **Shift.** The audio is cut into tiny overlapping slices, each slice is moved up or down in pitch, and they're blended back together. The notes change; the tempo doesn't.
-3. **Play.** The result goes straight to your speakers, about 0.15 s behind the original.
+3. **Play.** The result goes straight to your speakers, about 0.15 s behind the original (0.2 s on Windows).
 
 ---
 
 ## 👩‍💻 For developers
+
+**Windows:** see [windows/README.md](windows/README.md). The rest of this section is about the Mac app.
 
 **Build from source:** install Apple's free command-line tools once (`xcode-select --install`), then run `mac/build-app.sh`. It creates `mac/.build/PitchTap.app` (a hidden folder; `open mac/.build` shows it in Finder), which you can drag into Applications. Apps you build yourself open without the "Open Anyway" step.
 
 ```
 pitchtap/
 ├── mac/      PitchTap menu-bar app (Swift + C/C++, SwiftPM; no Xcode project needed)
+├── windows/  PitchTap tray app (C# + C++; no Visual Studio needed)
 ├── design/   Logo sources and the icon build script
 └── assets/   Images used in this README
 ```
@@ -256,4 +285,4 @@ pitchtap/
 
 ## 📄 Licence
 
-PitchTap is free software under the [GNU General Public License v3.0](LICENSE): you can use, study, change and share it, and anything you share that's built on it must also be under GPL-3.0. The bundled Signalsmith Stretch library (`mac/Sources/CStretch/vendor`) and the Sparkle update framework keep their own MIT licences.
+PitchTap is free software under the [GNU General Public License v3.0](LICENSE): you can use, study, change and share it, and anything you share that's built on it must also be under GPL-3.0. The bundled Signalsmith Stretch library (`mac/Sources/CStretch/vendor`) and the Sparkle and WinSparkle update frameworks keep their own MIT licences.
